@@ -2,9 +2,16 @@
 
 Contactless sightings of free items nearby: a fresh camera photo, capture time,
 GPS location and optional note. No public profile, contact fields, messages,
-reservations or negotiations. The original Firewood URL remains valid.
+reservations or negotiations.
+
+The app is developed in `apps/free-stuff` with workspace package `@free-stuff/web`.
 
 App: https://firewood.freeappstore.online
+
+The production app ID and GitHub repository remain `firewood`. This ID scopes
+existing listings, photos, roles and hosting; changing it requires a coordinated
+platform migration. Keep `fas.json`, SDK initialization, API photo URLs and
+canonical URLs aligned with that deployed identity.
 
 `pnpm install && pnpm dev`; checks: `pnpm build`, `pnpm typecheck`, `pnpm test`,
 `pnpm test:browser` (build first; requires Playwright Chromium), `fas check`.

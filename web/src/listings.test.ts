@@ -18,6 +18,14 @@ describe('discovery and public listing validation', () => {
     expect(photoSource(listing.photoId)).toContain('https://api.freeappstore.online/v1/apps/firewood/photos/');
     expect(photoSource(listing.photoId)).not.toContain('untrusted');
   });
+  it.each([
+    { _createdAt: 'yesterday' }, { _createdAt: 9e15 }, { _createdAt: null },
+    { capturedAt: Infinity }, { expiresAt: 9e15 }, { locality: { name: 'Brunswick' } },
+    { woodType: ['gum'] }, { locationRecordedAt: -1 }, { _owner: {} },
+    { photoId: '-'.repeat(36) },
+  ])('rejects malformed listing metadata: %j', (patch) => {
+    expect(isListing({ ...listing, ...patch })).toBe(false);
+  });
   it('distinguishes live capture from legacy upload time and keeps sightings short-lived', () => {
     const fresh = { ...listing, kind: 'sighting' as const, capturedAt: 1700000000000, accuracy: 12 };
     expect(captureLabel(fresh)).toMatch(/^Photo taken /);
@@ -34,6 +42,10 @@ describe('discovery and public listing validation', () => {
     expect(box.lonMin).toBeLessThan(point.lon); expect(box.lonMax).toBeGreaterThan(point.lon);
     expect(boundingBox({ lat: 0, lon: 179.99 }, 25)).toBeUndefined();
     expect(boundingBox({ lat: 89.99, lon: 0 }, 25)).toBeUndefined();
+    // The old cosine clamp excluded nearby points close to the poles.
+    const polar = { lat: 89.96, lon: 0 }, nearby = { lat: 89.96, lon: 11 };
+    expect(distance(polar, nearby)).toBeLessThan(1);
+    expect(boundingBox(polar, 1)!.lonMax).toBeGreaterThan(nearby.lon);
     expect(directions(point)).toBe('https://www.google.com/maps/dir/?api=1&destination=-37.81,144.96');
   });
 });

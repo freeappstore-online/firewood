@@ -39,5 +39,5 @@ export default function PickupMap({ listings = [], center, pin, onPick, onSelect
     const target = pin ?? center;
     if (target && map.current) map.current.setView([target.lat, target.lon], 14);
   }, [center, pin]);
-  return <div ref={host} className="pickup-map" role="region" aria-label={onPick ? 'Choose a public pickup location on the map' : 'Available firewood locations'} />;
+  return <div ref={host} className="pickup-map" role="region" aria-label={onPick ? 'Choose a public pickup location on the map' : 'Available free stuff locations'} />;
 }

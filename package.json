@@ -1,5 +1,5 @@
 {
-  "name": "firewood",
+  "name": "free-stuff",
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "engines": {
@@ -12,11 +12,11 @@
     ]
   },
   "scripts": {
-    "dev": "pnpm --filter @firewood/web dev",
-    "build": "pnpm --filter @firewood/web build",
-    "preview": "pnpm --filter @firewood/web preview",
-    "typecheck": "pnpm --filter @firewood/web exec tsc -b",
-    "test": "pnpm --filter @firewood/web test",
+    "dev": "pnpm --filter @free-stuff/web dev",
+    "build": "pnpm --filter @free-stuff/web build",
+    "preview": "pnpm --filter @free-stuff/web preview",
+    "typecheck": "pnpm --filter @free-stuff/web exec tsc -b",
+    "test": "pnpm --filter @free-stuff/web test",
     "test:browser": "node e2e/browser.mjs"
   },
   "devDependencies": {

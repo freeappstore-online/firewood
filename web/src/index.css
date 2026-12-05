@@ -139,7 +139,7 @@ img, video, canvas { max-width: 100%; }
 }
 
 @layer components {
-/* Firewood uses the platform's shared typography, colors and controls. */
+/* Free Stuff uses the platform's shared typography, colors and controls. */
 .wood-app { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .wood-app button, .wood-app input, .wood-app select, .wood-app textarea { font: inherit; }
 .wood-app button { min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid var(--line); border-radius: .75rem; color: var(--ink); background: var(--paper); cursor: pointer; font-weight: 600; }
